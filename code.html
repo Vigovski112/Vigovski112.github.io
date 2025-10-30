@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Formulário - Corta‑Mato</title>
+  <style>
+    :root{--bg:#f7fafc;--card:#ffffff;--accent:#0f172a;--muted:#6b7280}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;margin:0;background:var(--bg);color:#111}
+    .container{max-width:900px;margin:32px auto;padding:20px}
+    .card{background:var(--card);border-radius:12px;box-shadow:0 6px 24px rgba(15,23,42,0.06);padding:20px}
+    h1{margin:0 0 8px;font-size:1.5rem}
+    p.lead{margin:0 0 18px;color:var(--muted)}
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    label{display:block;font-weight:600;margin-bottom:6px}
+    input[type=text],input[type=email],input[type=date],select,textarea{width:100%;padding:10px;border:1px solid #e6e9ef;border-radius:8px;font-size:0.95rem}
+    .col{flex:1 1 240px;min-width:220px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    button{background:#0f172a;color:#fff;border:0;padding:8px 12px;border-radius:8px;cursor:pointer}
+    button.ghost{background:transparent;color:var(--accent);border:1px solid #e6e9ef}
+    .pager{display:flex;justify-content:space-between;margin-top:18px}
+    .small{font-size:0.9rem;color:var(--muted)}
+    .subgroup{background:#fbfdff;padding:12px;border-radius:8px;margin-top:12px}
+    .inline{display:flex;gap:8px;align-items:center}
+    .rating{display:flex;gap:8px;align-items:center}
+    input[type=range]{width:100%}
+    .hidden{display:none}
+    footer{margin-top:18px;font-size:0.85rem;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Questionário — Corta‑Mato</h1>
+      <p class="lead">Formulário em Português (Portugal). Usa os botões abaixo para guardar um rascunho localmente ou exportar/importar em JSON para editar mais tarde.</p>
+
+      <!-- Form (2 páginas) -->
+      <form id="cortaForm" action="https://formspree.io/f/movplbvl" method="POST">
+        <div id="page1">
+          <h2>1. Dados pessoais</h2>
+          <div class="row">
+            <div class="col">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="teuemail@exemplo.com" required />
+            </div>
+            <div class="col">
+              <label for="birth">Data de nascimento</label>
+              <input type="date" id="birth" name="birth" required />
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:12px">
+            <div class="col">
+              <label for="gender">Género</label>
+              <select id="gender" name="gender">
+                <option value="">-- Seleciona --</option>
+                <option value="Feminino">Feminino</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Outro">Outro</option>
+                <option value="Prefiro não dizer">Prefiro não dizer</option>
+              </select>
+            </div>
+            <div class="col">
+              <label for="nationality">Nacionalidade</label>
+              <input type="text" id="nationality" name="nationality" placeholder="Ex.: Portugal" />
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <label>Pratica algum desporto?</label>
+            <div class="inline">
+              <label><input type="radio" name="pratica" value="Sim"> Sim</label>
+              <label><input type="radio" name="pratica" value="Não"> Não</label>
+            </div>
+            <div id="sportDetailsWrap" class="subgroup hidden">
+              <label for="sportDetails">Se sim, indica qual e descreve a prática (treino/competição, frequência)</label>
+              <textarea id="sportDetails" name="sportDetails" rows="4" placeholder="Ex.: Atletismo — treinos 3x/semana, participa em provas escolares"></textarea>
+            </div>
+          </div>
+
+        </div>
+
+        <div id="page2" class="hidden">
+          <h2>2. Avaliação do evento</h2>
+
+          <div class="subgroup">
+            <label>Gosto da organização</label>
+            <div class="inline">
+              <label><input type="radio" name="gostoOrg" value="Muito"/> Muito</label>
+              <label><input type="radio" name="gostoOrg" value="Suficiente"/> Suficiente</label>
+              <label><input type="radio" name="gostoOrg" value="Pouco"/> Pouco</label>
+              <label><input type="radio" name="gostoOrg" value="Nada"/> Nada</label>
+            </div>
+            <div style="margin-top:8px">
+              <label>Distribuição de staff (opinião)</label>
+              <div class="inline">
+                <label><input type="radio" name="staffDist" value="Adequada"> Adequada</label>
+                <label><input type="radio" name="staffDist" value="Insuficiente"> Insuficiente</label>
+              </div>
+            </div>
+
+            <div style="margin-top:8px">
+              <label>Gostas do novo trajeto?</label>
+              <div class="inline">
+                <label><input type="radio" name="novoTrajeto" value="Sim"> Sim</label>
+                <label><input type="radio" name="novoTrajeto" value="Não"> Não</label>
+                <label><input type="radio" name="novoTrajeto" value="Indiferente"> Indiferente</label>
+              </div>
+            </div>
+
+            <div style="margin-top:8px">
+              <label>Satisfação com a alimentação</label>
+              <div class="inline">
+                <label><input type="radio" name="alimSatis" value="Muito satisfeita"> Muito satisfeita</label>
+                <label><input type="radio" name="alimSatis" value="Satisfeita"> Satisfeita</label>
+                <label><input type="radio" name="alimSatis" value="Insatisfeita"> Insatisfeita</label>
+              </div>
+
+              <div style="margin-top:8px">
+                <label>Recolheste o lanche?</label>
+                <div class="inline">
+                  <label><input type="radio" name="recolheuLanche" value="Sim"> Sim</label>
+                  <label><input type="radio" name="recolheuLanche" value="Não"> Não</label>
+                </div>
+              </div>
+
+              <div style="margin-top:8px">
+                <label>A distribuição foi rápida?</label>
+                <div class="inline">
+                  <label><input type="radio" name="distRapida" value="Sim"> Sim</label>
+                  <label><input type="radio" name="distRapida" value="Não"> Não</label>
+                </div>
+              </div>
+
+              <div style="margin-top:8px">
+                <label>Achas que devia alterar a alimentação?</label>
+                <div class="inline">
+                  <label><input type="radio" name="alterarAlim" value="Sim"> Sim</label>
+                  <label><input type="radio" name="alterarAlim" value="Não"> Não</label>
+                </div>
+                <div style="margin-top:8px">
+                  <label for="alterarAlimDetalhe">Se \"Sim\", o que sugeres?</label>
+                  <textarea id="alterarAlimDetalhe" name="alterarAlimDetalhe" rows="3" placeholder="Sugestões para alimentação"></textarea>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+
+          <div class="subgroup">
+            <label>Outro tópico / comentários gerais</label>
+            <textarea id="outroTopico" name="outroTopico" rows="4" placeholder="Escreve aqui outro tópico que queiras referir"></textarea>
+
+            <div style="margin-top:8px">
+              <label>Aspectos a melhorar</label>
+              <textarea id="melhorar" name="melhorar" rows="3" placeholder="O que deveríamos melhorar?"></textarea>
+            </div>
+
+            <div style="margin-top:8px">
+              <label>Pensas participar novamente?</label>
+              <div class="inline">
+                <label><input type="radio" name="repetir" value="Sim"> Sim</label>
+                <label><input type="radio" name="repetir" value="Não"> Não</label>
+                <label><input type="radio" name="repetir" value="Talvez"> Talvez</label>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="subgroup">
+            <h3>Motivação para participar (assinala a opção mais relevante)</h3>
+            <div class="inline" style="flex-wrap:wrap;gap:10px">
+              <label><input type="radio" name="motivacao" value="Faltar às aulas"> Faltar às aulas</label>
+              <label><input type="radio" name="motivacao" value="Motivação própria"> Motivação própria</label>
+              <label><input type="radio" name="motivacao" value="Indicação do professor"> Indicação do professor</label>
+              <label><input type="radio" name="motivacao" value="Companhia de colegas"> Companhia de colegas</label>
+              <label><input type="radio" name="motivacao" value="Vencer a prova"> Vencer a prova</label>
+            </div>
+          </div>
+
+          <div class="subgroup">
+            <label for="professor">Indicação do professor (nome)</label>
+            <input type="text" id="professor" name="professor" placeholder="Nome do professor" />
+
+            <label style="margin-top:8px">Companhia de colegas (indica quem veio contigo)</label>
+            <input type="text" id="companhia" name="companhia" placeholder="Ex.: João, Maria" />
+
+          </div>
+
+          <div class="subgroup">
+            <h3>Como correu a prova? (0 = muito mau, 10 = excelente)</h3>
+            <div>
+              <label>Como foi o aquecimento?</label>
+              <div class="rating"><input type="range" name="aquecimento" min="0" max="10" value="5"><span class="small" id="valAquec">5</span></div>
+
+              <label style="margin-top:8px">Achaste cansativo?</label>
+              <div class="rating"><input type="range" name="cansativo" min="0" max="10" value="5"><span class="small" id="valCansa">5</span></div>
+
+              <label style="margin-top:8px">Classificação pessoal (a tua avaliação)</label>
+              <div class="rating"><input type="range" name="classificacao" min="0" max="10" value="5"><span class="small" id="valClass">5</span></div>
+
+              <label style="margin-top:8px">Entrega de prémios</label>
+              <div class="rating"><input type="range" name="premios" min="0" max="10" value="5"><span class="small" id="valPrem">5</span></div>
+
+              <label style="margin-top:8px">Trajeto</label>
+              <div class="rating"><input type="range" name="trajeto" min="0" max="10" value="5"><span class="small" id="valTraj">5</span></div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="pager">
+          <div>
+            <button type="button" id="prevBtn" class="ghost hidden">◀ Anterior</button>
+          </div>
+          <div>
+            <button type="button" id="nextBtn">Seguinte ▶</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="saveDraft">Guardar rascunho (local)</button>
+          <button type="button" id="loadDraft" class="ghost">Carregar rascunho</button>
+          <button type="button" id="exportJSON" class="ghost">Exportar JSON</button>
+          <button type="button" id="importJSON" class="ghost">Importar JSON</button>
+          <button type="submit" id="submitBtn">Enviar</button>
+          <button type="button" id="resetBtn" class="ghost">Limpar</button>
+        </div>
+
+        <div id="msg" class="small" style="margin-top:10px"></div>
+
+      </form>
+
+      <footer>Ficheiro HTML editável: podes guardar este ficheiro e editar o código/labels mais tarde. Os dados podem ser guardados localmente (localStorage) ou exportados em JSON.</footer>
+    </div>
+  </div>
+
+  <script>
+    // Navegação entre páginas
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const form = document.getElementById('cortaForm');
+    const msg = document.getElementById('msg');
+
+    let page = 1;
+    function showPage(n){
+      page = n;
+      page1.classList.toggle('hidden', n!==1);
+      page2.classList.toggle('hidden', n!==2);
+      prevBtn.classList.toggle('hidden', n===1);
+      nextBtn.textContent = n===2 ? 'Voltar ao início' : 'Seguinte ▶';
+    }
+    nextBtn.addEventListener('click', ()=>{
+      if(page===1){
+        // básica validação da página 1
+        const email = form.email.value.trim();
+        const birth = form.birth.value;
+        if(!email || !birth){
+          msg.textContent = 'Por favor preenche o email e a data de nascimento antes de prosseguir.';
+          return;
+        }
+        msg.textContent = '';
+        showPage(2);
+      } else {
+        showPage(1);
+      }
+    });
+    prevBtn.addEventListener('click', ()=> showPage(1));
+
+    // Mostrar/ocultar detalhes do desporto
+    const praticaRadios = document.getElementsByName('pratica');
+    const sportDetailsWrap = document.getElementById('sportDetailsWrap');
+    praticaRadios.forEach(r=> r.addEventListener('change', ()=>{
+      sportDetailsWrap.classList.toggle('hidden', r.value!=='Sim' || !r.checked);
+    }));
+
+    // Atualizar valores de sliders
+    const ranges = [{name:'aquecimento',id:'valAquec'},{name:'cansativo',id:'valCansa'},{name:'classificacao',id:'valClass'},{name:'premios',id:'valPrem'},{name:'trajeto',id:'valTraj'}];
+    ranges.forEach(r=>{
+      const input = form.elements[r.name];
+      const span = document.getElementById(r.id);
+      if(input){
+        input.addEventListener('input', ()=> span.textContent = input.value);
+        span.textContent = input.value;
+      }
+    });
+
+    // Guardar / carregar rascunho local
+    const SAVE_KEY = 'cortaFormDraft_v1';
+    document.getElementById('saveDraft').addEventListener('click', ()=>{
+      const data = Object.fromEntries(new FormData(form).entries());
+      localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+      msg.textContent = 'Rascunho guardado localmente.';
+    });
+    document.getElementById('loadDraft').addEventListener('click', ()=>{
+      const raw = localStorage.getItem(SAVE_KEY);
+      if(!raw){ msg.textContent = 'Não existe rascunho guardado.'; return; }
+      const data = JSON.parse(raw);
+      populateForm(data);
+      msg.textContent = 'Rascunho carregado.';
+    });
+
+    // Exportar / Importar JSON
+    document.getElementById('exportJSON').addEventListener('click', ()=>{
+      const data = Object.fromEntries(new FormData(form).entries());
+      const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'corta_mato_resposta.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+      msg.textContent = 'JSON exportado.';
+    });
+    document.getElementById('importJSON').addEventListener('click', ()=>{
+      const input = document.createElement('input'); input.type='file'; input.accept='application/json';
+      input.addEventListener('change', ()=>{
+        const f = input.files[0]; if(!f) return;
+        const reader = new FileReader();
+        reader.onload = e=>{
+          try{
+            const data = JSON.parse(e.target.result);
+            populateForm(data);
+            msg.textContent = 'JSON importado.';
+          }catch(err){ msg.textContent = 'Ficheiro JSON inválido.'; }
+        };
+        reader.readAsText(f);
+      });
+      input.click();
+    });
+
+    // Preencher formulário a partir de objecto
+    function populateForm(data){
+      for(const key in data){
+        const el = form.elements.namedItem(key);
+        if(!el) continue;
+        if(el.type === 'radio'){
+          const radios = document.getElementsByName(key);
+          radios.forEach(r=> r.checked = (r.value === data[key]));
+        } else {
+          el.value = data[key];
+        }
+      }
+      // Trigger display logic
+      const praticaVal = data.pratica;
+      if(praticaVal === 'Sim') sportDetailsWrap.classList.remove('hidden'); else sportDetailsWrap.classList.add('hidden');
+    }
+
+    // Limpar
+    document.getElementById('resetBtn').addEventListener('click', ()=>{
+      if(confirm('Quer mesmo limpar todos os campos?')){ form.reset(); msg.textContent='Formulário limpo.'; }
+    });
+
+    // Envio (aqui apenas mostramos os dados e limpamos se confirmado)
+    form.addEventListener('submit', (e) => {
+    msg.textContent = 'A enviar...';
+    });
+
+    // Inicialização
+    showPage(1);
+  </script>
+</body>
+</html>
